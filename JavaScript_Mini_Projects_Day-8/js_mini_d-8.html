@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Projects Day-8</title>
+</head>
+
+<body>
+    <!-- Project-1 -->
+    <h4>Mini Project 1 : Username Generator </h4>
+    <div class="username-app1">
+        <h2 class="title1">Username Generator</h2>
+
+        <!-- Input Section -->
+        <div class="input-section1">
+            <input type="text" id="firstName1_1" placeholder="Enter first name" class="input1">
+            <input type="text" id="lastName1_1" placeholder="Enter last name" class="input1">
+            <button onclick="generateUsername1()" class="generate-btn1">Generate Username</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section1">
+            <p id="output1" class="output1"></p>
+        </div>
+    </div>
+
+    <script>
+        function generateUsername1() {
+            let firstName1_1 = document.getElementById('firstName1_1').value.trim();
+            let lastName1_1 = document.getElementById('lastName1_1').value.trim();
+            let output1 = document.getElementById('output1');
+
+            if (!firstName1_1 || !lastName1_1) {
+                console.log("Please enter both first and last names");
+                output1.textContent = "Please enter both first and last names";
+                return;
+            }
+
+            let firstPart1 = firstName1_1.substring(0, 3).toLowerCase();
+            let lastPart1 = lastName1_1.substring(0, 3).toLowerCase();
+            let randomNum1 = Math.floor(Math.random() * 900) + 100; // 100-999
+
+            let username1 = firstPart1 + lastPart1 + randomNum1;
+
+            console.log("Generated Username: " + username1);
+            output1.textContent = "Generated Username: " + username1;
+        }
+    </script>
+
+    <hr>
+
+
+    <!-- Project-2 -->
+    <h4>Mini Project 2 : Palindrome Checker (Real-World Mini Project) </h4>
+    <div class="palindrome-app2">
+        <h2 class="title2">Palindrome Checker</h2>
+
+        <!-- Input Section -->
+        <div class="input-section2">
+            <input type="text" id="inputStr2_1" placeholder="Enter word or sentence" class="input2">
+            <button onclick="checkPalindrome2()" class="check-btn2">Check</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section2">
+            <p id="output2" class="output2"></p>
+        </div>
+    </div>
+
+    <script>
+        function checkPalindrome2() {
+            let inputStr2_1 = document.getElementById('inputStr2_1').value.trim();
+            let output2 = document.getElementById('output2');
+
+            if (!inputStr2_1) {
+                console.log("Please enter a word or sentence");
+                output2.textContent = "Please enter a word or sentence";
+                return;
+            }
+
+            // Remove spaces and special characters, convert to lowercase
+            let cleanedStr2_1 = inputStr2_1.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+            let reversedStr2_1 = cleanedStr2_1.split('').reverse().join('');
+
+            if (cleanedStr2_1 === reversedStr2_1) {
+                console.log(`"${inputStr2_1}" is a palindrome`);
+                output2.textContent = `"${inputStr2_1}" is a palindrome`;
+            } else {
+                console.log(`"${inputStr2_1}" is not a palindrome`);
+                output2.textContent = `"${inputStr2_1}" is not a palindrome`;
+            }
+        }
+    </script>
+ <hr>
+
+    <!-- Project-3 -->
+    <h4>Mini project 3 : Text Reverser </h4>
+    <div class="textreverser-app3">
+        <h2 class="title3">Text Reverser</h2>
+
+        <!-- Input Section -->
+        <div class="input-section3">
+            <input type="text" id="inputStr3_1" placeholder="Enter text to reverse" class="input3">
+            <button onclick="reverseText3()" class="reverse-btn3">Reverse</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section3">
+            <p id="output3" class="output3"></p>
+        </div>
+    </div>
+
+    <script>
+        function reverseText3() {
+            let inputStr3_1 = document.getElementById('inputStr3_1').value;
+            let output3 = document.getElementById('output3');
+
+            if (!inputStr3_1) {
+                console.log("Please enter text");
+                output3.textContent = "Please enter text";
+                return;
+            }
+
+            let reversedStr3_1 = inputStr3_1.split('').reverse().join('');
+            console.log(`Reversed Text: ${reversedStr3_1}`);
+            output3.textContent = `Reversed Text: ${reversedStr3_1}`;
+        }
+    </script>
+
+
+ <hr>
+
+    <!-- Project-4 -->
+    <h4>Mini project 4 : Word Counter </h4>
+    <div class="wordcounter-app4">
+        <h2 class="title4">Word Counter</h2>
+
+        <!-- Input Section -->
+        <div class="input-section4">
+            <input type="text" id="inputStr4_1" placeholder="Enter a sentence" class="input4">
+            <button onclick="countWords4()" class="count-btn4">Count Words</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section4">
+            <p id="output4" class="output4"></p>
+        </div>
+    </div>
+
+    <script>
+        function countWords4() {
+            let inputStr4_1 = document.getElementById('inputStr4_1').value.trim();
+            let output4 = document.getElementById('output4');
+
+            if (!inputStr4_1) {
+                console.log("Please enter a sentence");
+                output4.textContent = "Please enter a sentence";
+                return;
+            }
+
+            // Split by spaces and filter out empty strings
+            let words4_1 = inputStr4_1.split(/\s+/).filter(word => word.length > 0);
+            console.log(`Word Count: ${words4_1.length}`);
+            output4.textContent = `Word Count: ${words4_1.length}`;
+        }
+    </script>
+
+ <hr>
+    <!-- Project-5 -->
+    <h4>Mini Project 5: Email Formatter & Validator </h4>
+    <div class="email-app5">
+        <h2 class="title5">Email Formatter & Validator</h2>
+
+        <!-- Input Section -->
+        <div class="input-section5">
+            <input type="text" id="emailInput5_1" placeholder="Enter email" class="input5">
+            <button onclick="validateEmail5()" class="validate-btn5">Validate</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section5">
+            <p id="output5" class="output5"></p>
+        </div>
+    </div>
+
+    <script>
+        function validateEmail5() {
+            let email5_1 = document.getElementById('emailInput5_1').value.trim();
+            let output5 = document.getElementById('output5');
+
+            if (!email5_1) {
+                console.log("Please enter an email");
+                output5.textContent = "Please enter an email";
+                return;
+            }
+
+            // Simple email regex
+            let emailRegex5_1 = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex5_1.test(email5_1)) {
+                console.log("Invalid email format");
+                output5.textContent = "Invalid email format";
+                return;
+            }
+
+            let [username5_1, domain5_1] = email5_1.split('@');
+            console.log(`Email: ${email5_1}\nUsername: ${username5_1}\nDomain: ${domain5_1}`);
+            output5.textContent = `Email: ${email5_1}\nUsername: ${username5_1}\nDomain: ${domain5_1}`;
+        }
+    </script>
+
+ <hr>
+    <!-- Project-6 -->
+    <h4>Mini Project 6: Sentence Transformer </h4>
+    <div class="sentence-app6">
+        <h2 class="title6">Sentence Transformer</h2>
+
+        <!-- Input Section -->
+        <div class="input-section6">
+            <input type="text" id="sentenceInput6_1" placeholder="Enter a sentence" class="input6">
+            <button onclick="transformSentence6()" class="transform-btn6">Transform</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section6">
+            <pre id="output6" class="output6"></pre>
+        </div>
+    </div>
+
+    <script>
+        function transformSentence6() {
+            let sentence6_1 = document.getElementById('sentenceInput6_1').value.trim();
+            let output6 = document.getElementById('output6');
+
+            if (!sentence6_1) {
+                console.log("Please enter a sentence");
+                output6.textContent = "Please enter a sentence";
+                return;
+            }
+
+            let words6_1 = sentence6_1.split(/\s+/);
+            let capitalized6_1 = words6_1.map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+            let totalWords6_1 = words6_1.length;
+            let totalChars6_1 = sentence6_1.replace(/\s+/g, '').length;
+            let kebabCase6_1 = words6_1.join('-').toLowerCase();
+            let snakeCase6_1 = words6_1.join('_').toLowerCase();
+
+            // Highlight longest and shortest words
+            let longest6_1 = words6_1.reduce((a, b) => a.length >= b.length ? a : b);
+            let shortest6_1 = words6_1.reduce((a, b) => a.length <= b.length ? a : b);
+
+            let result6 = `
+Capitalized: ${capitalized6_1}
+Total Words: ${totalWords6_1}
+Total Characters (without spaces): ${totalChars6_1}
+Kebab-case: ${kebabCase6_1}
+Snake_case: ${snakeCase6_1}
+Longest Word: ${longest6_1}
+Shortest Word: ${shortest6_1}
+        `;
+
+            console.log(result6);
+            output6.textContent = result6;
+        }
+    </script>
+
+
+</body>
+
+</html>
